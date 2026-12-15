@@ -23,22 +23,22 @@ async function load(){
  for(const [section,rows] of groups){const group=el("details","");group.open=true;group.append(el("summary",section));
  for(const row of rows){const entry=el("details","");const title=el("summary",[row.event_date,row.title].filter(Boolean).join(" · "));title.title=row.summary;entry.append(title,el("p",row.summary));if(row.body&&row.body!==row.summary){const body=el("p",row.body);body.style.whiteSpace="pre-wrap";entry.append(body);}group.append(entry);}fragment.append(group);}
  journal.replaceChildren(fragment);status.textContent=groups.size?"Материалы загружены":"Опубликованных записей пока нет";
- }catch(error){status.textContent="Не удалось обновить материалы. Повторите попытку.";}
+ }catch(error){status.textContent=journal.childElementCount?"Не удалось обновить материалы. Показаны ранее загруженные записи.":"Не удалось обновить материалы. Повторите попытку.";}
 }
 async function loadPaper(){
  const message=document.getElementById("paper-status"),table=document.getElementById("paper-table"),body=table.tBodies[0];
- const chart=document.getElementById("paper-chart"),bars=document.getElementById("chart-bars");chart.hidden=true;bars.replaceChildren();table.hidden=true;body.replaceChildren();message.textContent="Загрузка отчётов…";
+ const chart=document.getElementById("paper-chart"),bars=document.getElementById("chart-bars");message.textContent="Загрузка отчётов…";
  try{
  const url=new URL("showcase_paper_performance",endpoint);
  url.search=new URLSearchParams({select:"period_start,period_end,trades_count,win_rate_pct,expectancy_pct,created_at",order:"period_end.desc,created_at.desc",limit:"100"});
  const response=await fetch(url,{headers:{apikey:key},signal:AbortSignal.timeout(15000),cache:"no-store"});
  if(!response.ok)throw Error("HTTP "+response.status);
  const rows=await response.json();if(!Array.isArray(rows))throw Error("Invalid response");
- const points=[];const seen=new Set();for(const row of rows){const period=row.period_start+" — "+row.period_end;if(seen.has(period))continue;seen.add(period);if(row.expectancy_pct!=null&&Number.isFinite(Number(row.expectancy_pct)))points.push({period,value:Number(row.expectancy_pct)});const tr=el("tr","");for(const value of [period,row.trades_count,row.win_rate_pct,row.expectancy_pct])tr.append(el("td",value==null?"—":String(value)));body.append(tr);}
+ const nextBody=document.createDocumentFragment(),nextBars=document.createDocumentFragment();const points=[];const seen=new Set();for(const row of rows){const period=row.period_start+" — "+row.period_end;if(seen.has(period))continue;seen.add(period);if(row.expectancy_pct!=null&&Number.isFinite(Number(row.expectancy_pct)))points.push({period,value:Number(row.expectancy_pct)});const tr=el("tr","");for(const value of [period,row.trades_count,row.win_rate_pct,row.expectancy_pct])tr.append(el("td",value==null?"—":String(value)));nextBody.append(tr);}
  const max=Math.max(0.0001,...points.map(p=>Math.abs(p.value)));
- for(const point of points.reverse()){const line=el("div","");line.className="chart-row";const label=el("span",point.period);const track=el("span","");track.className="chart-track";track.setAttribute("aria-hidden","true");const bar=el("span","");bar.className=point.value<0?"chart-negative":"chart-positive";bar.style.width=(Math.abs(point.value)/max*50)+"%";track.append(bar);line.append(label,track,el("span",(point.value>0?"+":"")+point.value.toFixed(4)+"%"));bars.append(line);}
- chart.hidden=!points.length;table.hidden=!seen.size;message.textContent=seen.size?"Последний отчёт сформирован: "+new Date(rows[0].created_at).toLocaleString("ru-RU",{timeZone:"UTC"})+" UTC. Периоды могут различаться по длительности.":"Нет опубликованных отчётов.";
- }catch(error){message.textContent="Отчёты пока недоступны.";}
+ for(const point of points.reverse()){const line=el("div","");line.className="chart-row";const label=el("span",point.period);const track=el("span","");track.className="chart-track";track.setAttribute("aria-hidden","true");const bar=el("span","");bar.className=point.value<0?"chart-negative":"chart-positive";bar.style.width=(Math.abs(point.value)/max*50)+"%";track.append(bar);line.append(label,track,el("span",(point.value>0?"+":"")+point.value.toFixed(4)+"%"));nextBars.append(line);}
+ body.replaceChildren(nextBody);bars.replaceChildren(nextBars);chart.hidden=!points.length;table.hidden=!seen.size;message.textContent=seen.size?"Последний отчёт сформирован: "+new Date(rows[0].created_at).toLocaleString("ru-RU",{timeZone:"UTC"})+" UTC. Периоды могут различаться по длительности.":"Нет опубликованных отчётов.";
+ }catch(error){message.textContent=table.hidden?"Отчёты пока недоступны.":"Не удалось обновить отчёты. Показаны ранее загруженные данные.";}
 }
 async function reload(){refresh.disabled=true;try{await Promise.all([load(),loadPaper()]);}finally{refresh.disabled=false;}}
 refresh.addEventListener("click",reload);reload();
