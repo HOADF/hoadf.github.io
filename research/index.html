@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Дневник разработки — HOADF</title><link rel="stylesheet" href="style.css"></head><body>
-<header><a class="brand" href="../">HOADF</a></header><main><h1>Дневник разработки</h1><p id="status" role="status">Загрузка материалов…</p><div id="journal"></div><button id="refresh" type="button">Обновить</button></main><footer>HOADF</footer>
+<header><a class="brand" href="../">HOADF</a></header><main><h1>Дневник разработки</h1><p id="status" role="status">Загрузка материалов…</p><div id="journal"></div><section aria-labelledby="paper-title"><h2 id="paper-title">Paper Trader</h2><p>Результаты виртуальной торговли. Не реальные сделки и не прогноз доходности.</p><p id="paper-status" role="status"></p><div style="overflow-x:auto"><table id="paper-table" hidden><caption>Исторические отчёты по периодам</caption><thead><tr><th scope="col">Период</th><th scope="col">Сделок</th><th scope="col">Прибыльных, %</th><th scope="col">Средний результат, %</th></tr></thead><tbody></tbody></table></div></section><button id="refresh" type="button">Обновить</button></main><footer>HOADF</footer>
 <script>
 "use strict";
 const endpoint="https://vorjhdrtflwozwrhlljz.supabase.co/rest/v1/showcase_entries";
@@ -25,5 +25,18 @@ async function load(){
  journal.replaceChildren(fragment);status.textContent=groups.size?"Материалы загружены":"Опубликованных записей пока нет";
  }catch(error){status.textContent="Не удалось обновить материалы. Повторите попытку.";}finally{refresh.disabled=false;}
 }
-refresh.addEventListener("click",load);load();
+async function loadPaper(){
+ const message=document.getElementById("paper-status"),table=document.getElementById("paper-table"),body=table.tBodies[0];
+ table.hidden=true;body.replaceChildren();message.textContent="Загрузка отчётов…";
+ try{
+ const url=new URL("showcase_paper_performance",endpoint);
+ url.search=new URLSearchParams({select:"period_start,period_end,trades_count,win_rate_pct,expectancy_pct,created_at",order:"period_end.desc,created_at.desc",limit:"100"});
+ const response=await fetch(url,{headers:{apikey:key},signal:AbortSignal.timeout(15000),cache:"no-store"});
+ if(!response.ok)throw Error("HTTP "+response.status);
+ const rows=await response.json();if(!Array.isArray(rows))throw Error("Invalid response");
+ const seen=new Set();for(const row of rows){const period=row.period_start+" — "+row.period_end;if(seen.has(period))continue;seen.add(period);const tr=el("tr","");for(const value of [period,row.trades_count,row.win_rate_pct,row.expectancy_pct])tr.append(el("td",value==null?"—":String(value)));body.append(tr);}
+ table.hidden=!seen.size;message.textContent=seen.size?"Последний отчёт сформирован: "+new Date(rows[0].created_at).toLocaleString("ru-RU",{timeZone:"UTC"})+" UTC. Периоды могут различаться по длительности.":"Нет опубликованных отчётов.";
+ }catch(error){message.textContent="Отчёты пока недоступны.";}
+}
+refresh.addEventListener("click",()=>{load();loadPaper();});load();loadPaper();
 </script></body></html>
