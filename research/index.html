@@ -1,6 +1,29 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Исследовательский проект HOADF: сбор, обработка и анализ данных."><title>Исследовательская система — HOADF</title><link rel="stylesheet" href="style.css"></head><body>
-<header><a class="brand" href="../">HOADF</a><nav aria-label="Разделы"><a href="#about">О проекте</a><a href="#history">История</a></nav></header>
-<main><section class="intro" id="about"><p class="eyebrow">Исследовательский проект · В разработке</p><h1>Система сбора<br>и анализа данных</h1><p class="lead">Автоматизированный сбор ценовых данных, обработка истории и исследование закономерностей.</p></section>
-<section aria-labelledby="features"><h2 id="features">Направления разработки</h2><div class="grid"><article><h3>Сбор данных</h3><p>Получение и сохранение ценовых наблюдений.</p></article><article><h3>Анализ</h3><p>Обработка накопленных данных и проверка качества измерений.</p></article><article><h3>Надёжность</h3><p>Контроль целостности данных и устойчивости фоновых процессов.</p></article></div></section>
-<section id="history"><h2>История разработки</h2><p class="muted">Избранные события из дневника проекта.</p><ol class="timeline"><li><time datetime="2026-12-05">5 декабря 2026</time><h3>Обновление веб-интерфейса</h3><p>Исправлено отображение цен.</p></li><li><time datetime="2026-11-09">9 ноября 2026</time><h3>Архивация данных</h3><p>Повышена стабильность фоновых процессов.</p></li><li><time datetime="2026-10-31">31 октября 2026</time><h3>Целостность данных</h3><p>Добавлена ежедневная проверка рабочих баз данных.</p></li><li><time datetime="2026-10-18">18 октября 2026</time><h3>Расширение сбора данных</h3><p>Добавлены дополнительные рыночные данные.</p></li></ol></section></main><footer>HOADF · Исследовательские разработки</footer></body></html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Дневник разработки — HOADF</title><link rel="stylesheet" href="style.css"></head><body>
+<header><a class="brand" href="../">HOADF</a></header><main><h1>Дневник разработки</h1><p id="status" role="status">Загрузка материалов…</p><div id="journal"></div><button id="refresh" type="button">Обновить</button></main><footer>HOADF</footer>
+<script>
+"use strict";
+const endpoint="https://vorjhdrtflwozwrhlljz.supabase.co/rest/v1/showcase_entries";
+const key="sb_publishable_UIHtYPgImSSAd9B8UTPepQ_WUKIrdCU";
+const journal=document.getElementById("journal"),status=document.getElementById("status"),refresh=document.getElementById("refresh");
+function el(tag,value){const node=document.createElement(tag);node.textContent=value;return node;}
+async function load(){
+ refresh.disabled=true;status.textContent="Загрузка материалов…";
+ try{
+ const groups=new Map();let offset=0;
+ while(true){
+ const url=new URL(endpoint);url.search=new URLSearchParams({select:"slug,section,title,summary,body,event_date,sort_order",status:"eq.published",order:"sort_order.asc,event_date.desc.nullslast,slug.asc",limit:"100",offset:String(offset)});
+ const response=await fetch(url,{headers:{apikey:key},signal:AbortSignal.timeout(15000),cache:"no-store"});
+ if(!response.ok)throw Error("HTTP "+response.status);
+ const rows=await response.json();if(!Array.isArray(rows))throw Error("Invalid response");
+ for(const row of rows){if(!groups.has(row.section))groups.set(row.section,[]);groups.get(row.section).push(row);}
+ if(rows.length<100)break;offset+=rows.length;
+ }
+ const fragment=document.createDocumentFragment();
+ for(const [section,rows] of groups){const group=el("details","");group.open=true;group.append(el("summary",section));
+ for(const row of rows){const entry=el("details","");const title=el("summary",[row.event_date,row.title].filter(Boolean).join(" · "));title.title=row.summary;entry.append(title,el("p",row.summary));if(row.body&&row.body!==row.summary){const body=el("p",row.body);body.style.whiteSpace="pre-wrap";entry.append(body);}group.append(entry);}fragment.append(group);}
+ journal.replaceChildren(fragment);status.textContent=groups.size?"Материалы загружены":"Опубликованных записей пока нет";
+ }catch(error){status.textContent="Не удалось обновить материалы. Повторите попытку.";}finally{refresh.disabled=false;}
+}
+refresh.addEventListener("click",load);load();
+</script></body></html>
