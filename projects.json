@@ -1,64 +1,237 @@
-[ 
+[
   {
-  "title": "LegionV (TerraCorp) — Infinite Lagrange Info Hub",
-  "description": "Рабочий сайт сообщества LegionV, посвящённый игре Infinite Lagrange. Содержит базу знаний, руководства, схемы и описания кораблей. Полностью реализован на чистом HTML и CSS без JavaScript.",
-  "preview": "images/preview-LegionV.png",
-  "demo": "https://hoadf.github.io/LegionV/",
-  "code": "https://github.com/hoadf/LegionV",
-  "colors": ["#00ffc3", "#0c1626", "#0a1420"],
-  "background": "images/background-LegionV.jpg",
-  "type": "Информационный сайт сообщества",
-  "technologies": ["HTML5", "CSS3"],
-  "tags": ["игры", "вёрстка", "сообщество", "информационный сайт", "LegionV", "Infinite Lagrange"],
-  "status": "В разработке",
-  "author": "HOADF"
-},
-
+    "title": "LegionV (TerraCorp) — Infinite Lagrange Info Hub",
+    "description": "Рабочий сайт сообщества LegionV, посвящённый игре Infinite Lagrange. Содержит базу знаний, руководства, схемы и описания кораблей. ",
+    "preview": "images/portfolio/legionv/legionv.png",
+    "demo": "https://hoadf.github.io/LegionV/",
+    "code": "https://github.com/hoadf/LegionV",
+    "colors": [
+      "#00ffc3",
+      "#0c1626",
+      "#0a1420"
+    ],
+    "background": "linear-gradient(135deg, #0c1626, #0a1420)",
+    "type": "Информационный сайт сообщества",
+    "technologies": [
+      "HTML5",
+      "CSS3"
+    ],
+    "tags": [
+      "игры",
+      "вёрстка",
+      "сообщество",
+      "информационный сайт",
+      "LegionV",
+      "Infinite Lagrange"
+    ],
+    "status": "В разработке",
+    "author": "HOADF",
+    "images": [
+      {
+        "src": "images/portfolio/legionv/legionv.png",
+        "label": "Компьютер"
+      }
+    ],
+    "category": "Сайты"
+  },
   {
     "title": "Photographer Portfolio Demo",
-    "description": "Адаптивный сайт-портфолио для фотографа...",
-    "preview": "images/photographer-portfolio.png",
+    "description": "Демонстрационный проект. Портфолио фотографа с галереей ИИ-иллюстраций и адаптивной навигацией.",
+    "preview": "images/portfolio/photographer/photographer.png",
     "demo": "https://hoadf.github.io/photographer-portfolio-demo/",
     "code": "https://github.com/hoadf/photographer-portfolio-demo",
-    "colors": ["#1a2a6c", "#2c3e50"],
-    "background": "linear-gradient(135deg, #1a2a6c, #2c3e50)"
+    "colors": [
+      "#1a2a6c",
+      "#2c3e50"
+    ],
+    "background": "linear-gradient(135deg, #1a2a6c, #2c3e50)",
+    "images": [
+      {
+        "src": "images/portfolio/photographer/photographer.png",
+        "label": "Компьютер"
+      }
+    ],
+    "author": "HOADF",
+    "category": "Сайты",
+    "status": "Демонстрационный проект"
   },
   {
     "title": "DemoRent — Аренда спецтехники",
-    "description": "Демонстрационный сайт компании по аренде спецтехники...",
-    "preview": "images/preview-rent.png",
+    "description": "Демонстрационный проект. Сайт аренды спецтехники: слайдер и каталог с ИИ-иллюстрациями, адаптивная навигация.",
+    "preview": "images/portfolio/rent/rent.png",
     "demo": "https://hoadf.github.io/Rental-of-special-machinery-and-equipment/",
     "code": "https://github.com/hoadf/Rental-of-special-machinery-and-equipment",
-    "colors": ["#ff9800", "#000000"],
-    "background": "images/background-rent.jpg" 
+    "colors": [
+      "#ff9800",
+      "#000000"
+    ],
+    "background": "linear-gradient(135deg, #35240e, #161616)",
+    "images": [
+      {
+        "src": "images/portfolio/rent/rent.png",
+        "label": "Компьютер"
+      }
+    ],
+    "author": "HOADF",
+    "category": "Сайты",
+    "status": "Демонстрационный проект"
   },
   {
-  "title": "Ионные фильтры — B2B лендинг",
-  "description": "Демо сайт оптовых поставок ионных фильтров для очистки воды: каталог моделей, технические характеристики, адаптивное меню.",
-  "preview": "images/preview-ionic.png",
-  "demo": "https://hoadf.github.io/demo_ionic/",
-  "code": "https://github.com/hoadf/demo_ionic",
-  "colors": ["#003366", "#ffcc00"],
-  "background": "linear-gradient(135deg, #001f3f, #0059b3)"
-},
+    "title": "Ионные фильтры — B2B лендинг",
+    "description": "Демонстрационный проект. Демо сайт оптовых поставок ионных фильтров для очистки воды: каталог моделей, технические характеристики, адаптивное меню.",
+    "preview": "images/portfolio/ionic/ionic-1440.png",
+    "demo": "https://hoadf.github.io/demo_ionic/",
+    "code": "https://github.com/hoadf/demo_ionic",
+    "colors": [
+      "#003366",
+      "#ffcc00"
+    ],
+    "background": "linear-gradient(135deg, #001f3f, #0059b3)",
+    "images": [
+      {
+        "src": "images/portfolio/ionic/ionic-1440.png",
+        "label": "Компьютер"
+      },
+      {
+        "src": "images/portfolio/ionic/ionic-360.png",
+        "label": "Смартфон"
+      }
+    ],
+    "author": "HOADF",
+    "category": "Сайты",
+    "status": "Демонстрационный проект"
+  },
   {
-  "title": "Ремонт квартир",
-  "description": "Демо-страница ремонта квартир: обложка, карусель фото работ (Swiper, coverflow), блок контактов.",
-  "preview": "images/preview-repair.png",
-  "demo": "https://hoadf.github.io/demo_repair/",
-  "code": "https://github.com/hoadf/demo_repair",
-  "colors": ["#ff9900", "#1a1a1a"],
-  "background": "linear-gradient(135deg, #1a1a1a, #3a2a10)"
-},
+    "title": "Ремонт квартир",
+    "description": "Демонстрационный проект. Демо-страница ремонта квартир: обложка, карусель ИИ-иллюстраций интерьеров (Swiper, coverflow), блок контактов.",
+    "preview": "images/portfolio/repair/repair.png",
+    "demo": "https://hoadf.github.io/demo_repair/",
+    "code": "https://github.com/hoadf/demo_repair",
+    "colors": [
+      "#ff9900",
+      "#1a1a1a"
+    ],
+    "background": "linear-gradient(135deg, #1a1a1a, #3a2a10)",
+    "images": [
+      {
+        "src": "images/portfolio/repair/repair.png",
+        "label": "Галерея интерьеров"
+      }
+    ],
+    "author": "HOADF",
+    "category": "Сайты",
+    "status": "Демонстрационный проект"
+  },
   {
-  "title": "Интерактивный ноутбук — HOADF OS",
-  "description": "Творческая сцена на весь экран: ноутбук с мини-имитацией собственной ОС внутри — окна, панель задач, меню «Пуск», переключение темы и цвета корпуса.",
-  "preview": "images/preview-laptop.png",
-  "demo": "https://hoadf.github.io/laptop-in-room/",
-  "code": "https://github.com/hoadf/laptop-in-room",
-  "colors": ["#0078d7", "#0d1b33"],
-  "background": "linear-gradient(135deg, #1f3a63, #060c19)"
-}
-
+    "title": "Интерактивный ноутбук — HOADF OS",
+    "description": "Демонстрационный проект. Творческая сцена на весь экран: ноутбук с мини-имитацией собственной ОС внутри — окна, панель задач, меню «Пуск», переключение темы и цвета корпуса.",
+    "preview": "images/portfolio/laptop/laptop.png",
+    "demo": "https://hoadf.github.io/laptop-in-room/",
+    "code": "https://github.com/hoadf/laptop-in-room",
+    "colors": [
+      "#0078d7",
+      "#0d1b33"
+    ],
+    "background": "linear-gradient(135deg, #1f3a63, #060c19)",
+    "images": [
+      {
+        "src": "images/portfolio/laptop/laptop.png",
+        "label": "Компьютер"
+      }
+    ],
+    "author": "HOADF",
+    "category": "Интерактивные интерфейсы",
+    "status": "Демонстрационный проект"
+  },
+  {
+    "title": "FrostAir",
+    "description": "Демонстрационный проект. Интерактивный термостат с локальными SVG-иллюстрациями, изменением температуры и темы.",
+    "demo": "https://hoadf.github.io/FrostAir/",
+    "code": "https://github.com/HOADF/FrostAir",
+    "images": [
+      {
+        "src": "images/portfolio/frostair/frostair.png",
+        "label": "Компьютер"
+      }
+    ],
+    "preview": "images/portfolio/frostair/frostair.png",
+    "author": "HOADF",
+    "category": "Сайты",
+    "status": "Демонстрационный проект"
+  },
+  {
+    "title": "DemoClean — клининговые услуги",
+    "description": "Демонстрационный проект. Сайт клининговых услуг с адаптивным дизайном и формой без отправки данных.",
+    "demo": "https://hoadf.github.io/Get_Fresh/",
+    "code": "https://github.com/HOADF/Get_Fresh",
+    "images": [
+      {
+        "src": "images/portfolio/get-fresh/get-fresh.png",
+        "label": "Компьютер"
+      }
+    ],
+    "preview": "images/portfolio/get-fresh/get-fresh.png",
+    "author": "HOADF",
+    "category": "Сайты",
+    "status": "Демонстрационный проект"
+  },
+  {
+    "title": "Telegram Style Menu",
+    "description": "Демонстрационный проект. Пример интерактивного меню в стиле Telegram.",
+    "demo": "https://hoadf.github.io/telegram-style-menu/",
+    "code": "https://github.com/HOADF/telegram-style-menu",
+    "images": [
+      {
+        "src": "images/portfolio/telegram-menu/telegram-menu.png",
+        "label": "Открытое меню"
+      }
+    ],
+    "preview": "images/portfolio/telegram-menu/telegram-menu.png",
+    "author": "HOADF",
+    "category": "Интерактивные интерфейсы",
+    "status": "Демонстрационный проект"
+  },
+  {
+    "title": "PC Terminal Trainer",
+    "description": "Демонстрационный проект. Учебная симуляция команд Windows CMD.",
+    "demo": "https://hoadf.github.io/pc-terminal-trainer/",
+    "code": "https://github.com/HOADF/pc-terminal-trainer",
+    "images": [
+      {
+        "src": "images/portfolio/terminal/terminal-1440.png",
+        "label": "Компьютер"
+      },
+      {
+        "src": "images/portfolio/terminal/terminal-360.png",
+        "label": "Смартфон"
+      }
+    ],
+    "preview": "images/portfolio/terminal/terminal-1440.png",
+    "author": "HOADF",
+    "category": "Учебные инструменты",
+    "status": "Демонстрационный проект"
+  },
+  {
+    "title": "Бот рассылки",
+    "description": "Выполненный коммерческий заказ. Подробности и исходный код не публикуются.",
+    "category": "Автоматизация",
+    "status": "Коммерческий заказ",
+    "author": "HOADF"
+  },
+  {
+    "title": "Personal AI Library",
+    "description": "Библиотека навыков, инструкций, шаблонов и вспомогательных скриптов для ИИ-агентов и Codex.",
+    "category": "Открытый код",
+    "status": "Открытый проект",
+    "author": "HOADF-Team",
+    "code": "https://github.com/HOADF-Team/Personal-AI-Library"
+  },
+  {
+    "title": "AI-Toolbox",
+    "description": "Коллекция инструментов для разработки с документацией по поиску, установке, проверке и использованию.",
+    "category": "Открытый код",
+    "status": "Открытый проект",
+    "author": "HOADF-Team",
+    "code": "https://github.com/HOADF-Team/AI-Toolbox"
+  }
 ]
-

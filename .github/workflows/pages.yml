@@ -21,10 +21,62 @@ jobs:
       - name: 📥 Checkout repository
         uses: actions/checkout@v4
 
+      - name: Prepare explicit public files
+        run: |
+          python3 - <<'PY'
+          import pathlib, shutil
+          root = pathlib.Path('.').resolve()
+          out = root / '_pages'
+          out.mkdir()
+          fixed = (
+              "README.md",
+              "favicon.svg",
+              "images/bonus-program.png",
+              "images/brand-hoadf.webp",
+              "images/photographer-portfolio.png",
+              "images/portfolio/frostair/frostair.png",
+              "images/portfolio/get-fresh/get-fresh.png",
+              "images/portfolio/ionic/ionic-1440.png",
+              "images/portfolio/ionic/ionic-360.png",
+              "images/portfolio/laptop/laptop.png",
+              "images/portfolio/legionv/legionv.png",
+              "images/portfolio/photographer/photographer.png",
+              "images/portfolio/rent/rent.png",
+              "images/portfolio/repair/repair.png",
+              "images/portfolio/telegram-menu/telegram-menu.png",
+              "images/portfolio/terminal/terminal-1440.png",
+              "images/portfolio/terminal/terminal-360.png",
+              "images/preview-LegionV.png",
+              "images/preview-clean.png",
+              "images/preview-finance.png",
+              "images/preview-ionic.png",
+              "images/preview-laptop.png",
+              "images/preview-rent.png",
+              "images/preview-repair.png",
+              "images/preview-terminal.png",
+              "images/telegram-menu.png",
+              "index.html",
+              "projects.json",
+              "research/index.html",
+              "research/style.css",
+              "script.js",
+              "style.css",
+          )
+          for name in fixed:
+              p = root / name
+              if (not p.is_file() or any(q.is_symlink() for q in [p, *p.parents] if q != root and q.is_relative_to(root))
+                      or not p.resolve().is_relative_to(root)):
+                  raise ValueError('Missing or unsafe public path: ' + name)
+              dest = out / name
+              dest.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copyfile(p, dest)
+          assert {p.relative_to(out).as_posix() for p in out.rglob('*') if p.is_file()} == set(fixed)
+          PY
+
       - name: 📦 Upload site files
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .  # публикуем всё из корня репозитория
+          path: _pages
 
   deploy:
     runs-on: ubuntu-latest

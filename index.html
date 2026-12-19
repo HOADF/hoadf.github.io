@@ -4,38 +4,78 @@
 <meta name="yandex-verification" content="1015fa05ee2b6314" />
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Портфолио — HOADF</title>
-  <meta name="description" content="Портфолио HOADF: создание сайтов, frontend-разработка и работа с ИИ-инструментами. Демо-проекты и примеры вёрстки.">
+  <title>HOADF — разработка и портфолио</title>
+  <meta name="description" content="HOADF: веб-разработка, портфолио, открытый код и дневник технических исследований.">
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Портфолио — HOADF">
-  <meta property="og:description" content="Создание сайтов, frontend-разработка и генерация контента с ChatGPT. Примеры демо-проектов.">
-  <meta property="og:image" content="https://hoadf.github.io/images/preview-LegionV.png">
+  <meta property="og:title" content="HOADF — разработка и портфолио">
+  <meta property="og:description" content="Веб-разработка, портфолио, открытый код и дневник технических исследований.">
+  <meta property="og:image" content="https://hoadf.github.io/images/brand-hoadf.webp">
   <meta property="og:url" content="https://hoadf.github.io/">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Портфолио — HOADF">
-  <meta name="twitter:description" content="Создание сайтов, frontend-разработка и генерация контента с ChatGPT. Примеры демо-проектов.">
-  <meta name="twitter:image" content="https://hoadf.github.io/images/preview-LegionV.png">
+  <meta name="twitter:title" content="HOADF — разработка и портфолио">
+  <meta name="twitter:description" content="Веб-разработка, портфолио, открытый код и дневник технических исследований.">
+  <meta name="twitter:image" content="https://hoadf.github.io/images/brand-hoadf.webp">
 
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <header class="header">
-    <h1>Портфолио HOADF</h1>
-    <p>Создание сайтов, Frontend-разработка и генерация контента с ChatGPT, контент с использованием искусственного интеллекта</p>
-    <button id="theme-toggle" class="theme-btn">🌓 Сменить тему</button>
+  <a class="skip-link" href="#main">К содержанию</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./" aria-label="HOADF — главная"><img src="images/brand-hoadf.webp" alt="" width="44" height="44"><span>HOADF</span></a>
+      <nav aria-label="Основная навигация">
+        <a href="#projects" aria-current="page">Проекты</a>
+        <a href="research/">Дневник</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Переключить цветовую тему">Тёмная тема</button>
+    </div>
   </header>
 
-  <main id="portfolio"></main>
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="heading">
+      <div class="hero-copy">
+        <h1 id="heading">Разработка.<br><span>От идеи до результата.</span></h1>
+        <p>Портфолио HOADF — сайты, интерактивные интерфейсы, автоматизация и открытые инструменты для разработчиков.</p>
+        <div class="hero-actions">
+          <a class="primary-link" href="#projects">Смотреть проекты <span aria-hidden="true">↓</span></a>
+          <a class="secondary-link" href="research/">Дневник разработки <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="hero-art"><img src="images/brand-hoadf.webp" width="400" height="400" alt="Рисованный логотип HOADF на бумаге"></div>
+    </section>
 
-  <footer class="footer">
-    <p>© <span id="year"></span> HOADF. Все права защищены.</p>
+    <section id="projects" class="projects-section" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <div><h2 id="projects-title">Проекты</h2><p>Работы, демонстрационные проекты и открытый код. Автор указан в каждой карточке.</p></div>
+        <p id="project-count" class="project-count" role="status">Загрузка проектов…</p>
+      </div>
+      <div class="filters" aria-label="Фильтры каталога">
+        <label class="search-label">Поиск<input id="project-search" type="search" placeholder="Название или технология" autocomplete="off"></label>
+        <label>Категория<select id="category-filter"><option value="">Все категории</option></select></label>
+        <label>Автор / команда<select id="author-filter"><option value="">Все авторы</option></select></label>
+        <button id="clear-filters" type="button" class="clear-filters">Сбросить</button>
+      </div>
+      <div id="portfolio"></div>
+      <p id="catalog-message" class="catalog-message" hidden></p>
+      <noscript>Для просмотра каталога включите JavaScript. <a href="https://github.com/HOADF">Профиль на GitHub</a>.</noscript>
+    </section>
+    <section class="journal-callout" aria-labelledby="journal-title">
+      <div><h2 id="journal-title">Дневник разработки</h2><p>Исследования, технические эксперименты и результаты виртуальной торговли.</p></div>
+      <a class="secondary-link" href="research/">Читать дневник <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <footer id="contacts" class="site-footer">
+    <div class="shell footer-inner">
+      <div><h2>Контакты</h2><p>Проекты и открытые репозитории на GitHub.</p></div>
+      <div class="footer-links"><a href="https://github.com/HOADF" target="_blank" rel="noopener noreferrer">HOADF на GitHub ↗</a><a href="https://github.com/HOADF-Team" target="_blank" rel="noopener noreferrer">HOADF-Team ↗</a></div>
+      <small>© <span id="year"></span> HOADF</small>
+    </div>
   </footer>
-
   <script src="script.js"></script>
 </body>
 </html>

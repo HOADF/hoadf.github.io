@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Дневник разработки — HOADF</title><link rel="icon" type="image/svg+xml" href="../favicon.svg"><meta name="description" content="Дневник разработки HOADF: исследования и виртуальная торговля."><link rel="stylesheet" href="style.css"></head><body>
+<header class="site-header"><a class="brand" href="../" aria-label="HOADF — главная"><img src="../images/brand-hoadf.webp" alt="" width="44" height="44"><span>HOADF</span></a><nav class="site-nav" aria-label="Основная навигация"><a href="../#projects">Проекты</a><a href="./" aria-current="page">Дневник</a><a href="../#contacts">Контакты</a></nav><button id="theme-toggle" class="theme-btn" type="button" aria-label="Переключить цветовую тему">Тёмная тема</button></header><main><h1>Дневник разработки</h1><nav class="journal-nav" aria-label="Разделы дневника"><a href="#journal">Записи</a><a href="#paper-title">Paper Trader</a></nav><p class="lead">Разработка системы анализа рыночных данных: исследования, проверки и результаты виртуальной торговли.</p><p id="status" role="status">Загрузка материалов…</p><div class="journal-layout"><nav id="journal" aria-label="Разделы и записи дневника"></nav><article id="reader" class="journal-reader" aria-live="polite" tabindex="-1"><p id="reader-category" class="reader-category"></p><h2 id="reader-title">Выберите запись</h2><p id="reader-summary"></p><div id="reader-body"></div></article></div><section aria-labelledby="paper-title"><h2 id="paper-title">Paper Trader</h2><p>Результаты виртуальной торговли. Не реальные сделки и не прогноз доходности.</p><p id="paper-status" role="status"></p><figure id="paper-chart" hidden><figcaption>Средний результат на сделку по отчётным периодам, %</figcaption><div id="chart-bars"></div></figure><div style="overflow-x:auto"><table id="paper-table" hidden><caption>Исторические отчёты по периодам</caption><thead><tr><th scope="col">Период</th><th scope="col">Сделок</th><th scope="col">Прибыльных, %</th><th scope="col">Средний результат, %</th></tr></thead><tbody></tbody></table></div></section><button id="refresh" type="button">Обновить</button></main><footer><a href="../">HOADF — портфолио</a></footer>
+<script>
+"use strict";
+const endpoint="https://vorjhdrtflwozwrhlljz.supabase.co/rest/v1/showcase_entries";
+const key="sb_publishable_UIHtYPgImSSAd9B8UTPepQ_WUKIrdCU";
+const journal=document.getElementById("journal"),status=document.getElementById("status"),refresh=document.getElementById("refresh"),reader=document.getElementById("reader"),readerTitle=document.getElementById("reader-title"),readerSummary=document.getElementById("reader-summary"),readerBody=document.getElementById("reader-body"),readerCategory=document.getElementById("reader-category");let selectedSlug=null;
+function el(tag,value){const node=document.createElement(tag);node.textContent=value;return node;}
+async function load(){
+ status.textContent="Загрузка материалов…";
+ try{
+ const groups=new Map();let offset=0;
+ while(true){
+ const url=new URL(endpoint);url.search=new URLSearchParams({select:"slug,section,title,summary,body,event_date,sort_order",status:"eq.published",order:"sort_order.asc,event_date.desc.nullslast,slug.asc",limit:"100",offset:String(offset)});
+ const response=await fetch(url,{headers:{apikey:key},signal:AbortSignal.timeout(15000),cache:"no-store"});
+ if(!response.ok)throw Error("HTTP "+response.status);
+ const rows=await response.json();if(!Array.isArray(rows))throw Error("Invalid response");
+ for(const row of rows){if(!groups.has(row.section))groups.set(row.section,[]);groups.get(row.section).push(row);}
+ if(rows.length<100)break;offset+=rows.length;
+ }
+ const fragment=document.createDocumentFragment();let chosen=null,overview=null,first=null;
+ for(const [section,rows] of groups){const group=el("details","");group.open=section==="О проекте";group.append(el("summary",section+" · "+rows.length));
+ for(const row of rows){const button=el("button","");button.type="button";button.className="entry-item";const date=el("span",row.event_date||"");date.className="entry-date";const title=el("span",row.title);title.className="entry-label";const mini=el("span",row.summary);mini.className="entry-mini";button.append(date,title,mini);
+ const pick=(scroll=false)=>{journal.querySelectorAll(".entry-item[aria-current]").forEach(node=>node.removeAttribute("aria-current"));button.setAttribute("aria-current","true");group.open=true;selectedSlug=row.slug;readerCategory.textContent=[section,row.event_date].filter(Boolean).join(" · ");readerTitle.textContent=row.title;readerSummary.textContent=row.summary;readerBody.replaceChildren();if(row.body&&row.body!==row.summary){readerBody.append(el("p",row.body));}if(scroll)reader.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});};
+ button.addEventListener("click",()=>pick(true));group.append(button);if(!first)first=pick;if(section==="О проекте"&&!overview)overview=pick;if(row.slug===selectedSlug)chosen=pick;}
+ fragment.append(group);}
+ journal.replaceChildren(fragment);const current=chosen||overview||first;if(current)current();else{selectedSlug=null;readerCategory.textContent="";readerTitle.textContent="Пока нет записей";readerSummary.textContent="Опубликованные материалы появятся здесь после редакционной проверки.";readerBody.replaceChildren();}status.textContent=groups.size?"Материалы загружены":"Опубликованных записей пока нет";
+ }catch(error){status.textContent=journal.childElementCount?"Не удалось обновить материалы. Показаны ранее загруженные записи.":"Не удалось обновить материалы. Повторите попытку.";}
+}
+async function loadPaper(){
+ const message=document.getElementById("paper-status"),table=document.getElementById("paper-table"),body=table.tBodies[0];
+ const chart=document.getElementById("paper-chart"),bars=document.getElementById("chart-bars");message.textContent="Загрузка отчётов…";
+ try{
+ const url=new URL("showcase_paper_performance",endpoint);
+ url.search=new URLSearchParams({select:"period_start,period_end,trades_count,win_rate_pct,expectancy_pct,created_at",order:"period_end.desc,created_at.desc",limit:"100"});
+ const response=await fetch(url,{headers:{apikey:key},signal:AbortSignal.timeout(15000),cache:"no-store"});
+ if(!response.ok)throw Error("HTTP "+response.status);
+ const rows=await response.json();if(!Array.isArray(rows))throw Error("Invalid response");
+ const nextBody=document.createDocumentFragment(),nextBars=document.createDocumentFragment();const points=[];const seen=new Set();for(const row of rows){const period=row.period_start+" — "+row.period_end;if(seen.has(period))continue;seen.add(period);if(row.expectancy_pct!=null&&Number.isFinite(Number(row.expectancy_pct)))points.push({period,value:Number(row.expectancy_pct)});const tr=el("tr","");const labels=["Период","Сделок","Прибыльных, %","Средний результат, %"];for(const [index,value] of [period,row.trades_count,row.win_rate_pct,row.expectancy_pct].entries()){const cell=el("td",value==null?"—":String(value));cell.dataset.label=labels[index];tr.append(cell);}nextBody.append(tr);}
+ const max=Math.max(0.0001,...points.map(p=>Math.abs(p.value)));
+ for(const point of points.reverse()){const line=el("div","");line.className="chart-row";const label=el("span",point.period);const track=el("span","");track.className="chart-track";track.setAttribute("aria-hidden","true");const bar=el("span","");bar.className=point.value<0?"chart-negative":"chart-positive";bar.style.width=(Math.abs(point.value)/max*50)+"%";track.append(bar);line.append(label,track,el("span",(point.value>0?"+":"")+point.value.toFixed(4)+"%"));nextBars.append(line);}
+ body.replaceChildren(nextBody);bars.replaceChildren(nextBars);chart.hidden=!points.length;table.hidden=!seen.size;message.textContent=seen.size?"Последний отчёт сформирован: "+new Date(rows[0].created_at).toLocaleString("ru-RU",{timeZone:"UTC"})+" UTC. Периоды могут различаться по длительности.":"Нет опубликованных отчётов.";
+ }catch(error){message.textContent=table.hidden?"Отчёты пока недоступны.":"Не удалось обновить отчёты. Показаны ранее загруженные данные.";}
+}
+async function reload(){refresh.disabled=true;try{await Promise.all([load(),loadPaper()]);}finally{refresh.disabled=false;}}
+refresh.addEventListener("click",reload);reload();
+</script><script src="../script.js"></script></body></html>
