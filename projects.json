@@ -1,9 +1,8 @@
 [
   {
     "title": "LegionV (TerraCorp) — Infinite Lagrange Info Hub",
-    "description": "Рабочий сайт сообщества LegionV, посвящённый игре Infinite Lagrange. Содержит базу знаний, руководства, схемы и описания кораблей. ",
+    "description": "Действующий сайт сообщества LegionV по игре Infinite Lagrange: база знаний, руководства, схемы и описания кораблей.",
     "preview": "images/portfolio/legionv/legionv.png",
-    "demo": "https://hoadf.github.io/LegionV/",
     "code": "https://github.com/hoadf/LegionV",
     "colors": [
       "#00ffc3",
@@ -24,7 +23,7 @@
       "LegionV",
       "Infinite Lagrange"
     ],
-    "status": "В разработке",
+    "status": "Действующий сайт",
     "author": "HOADF",
     "images": [
       {
@@ -32,7 +31,36 @@
         "label": "Компьютер"
       }
     ],
-    "category": "Сайты"
+    "category": "Сайты",
+    "group": "featured",
+    "website": "https://hoadf.github.io/LegionV/"
+  },
+  {
+    "title": "Система анализа рыночных данных",
+    "description": "Сбор и анализ рыночных данных, исследования и оценка сигналов. Дневник разработки и результаты виртуальной торговли доступны на сайте; реальная торговля не ведётся.",
+    "category": "Аналитика",
+    "status": "В разработке",
+    "author": "HOADF",
+    "group": "featured",
+    "journal": true
+  },
+  {
+    "title": "Personal AI Library",
+    "description": "Библиотека навыков, инструкций, шаблонов и вспомогательных скриптов для ИИ-агентов и Codex.",
+    "category": "Открытый код",
+    "status": "Открытый проект",
+    "author": "HOADF-Team",
+    "code": "https://github.com/HOADF-Team/Personal-AI-Library",
+    "group": "work"
+  },
+  {
+    "title": "AI-Toolbox",
+    "description": "Коллекция инструментов для разработки с документацией по поиску, установке, проверке и использованию.",
+    "category": "Открытый код",
+    "status": "Открытый проект",
+    "author": "HOADF-Team",
+    "code": "https://github.com/HOADF-Team/AI-Toolbox",
+    "group": "work"
   },
   {
     "title": "Photographer Portfolio Demo",
@@ -53,7 +81,8 @@
     ],
     "author": "HOADF",
     "category": "Сайты",
-    "status": "Демонстрационный проект"
+    "status": "Демонстрационный проект",
+    "group": "demo"
   },
   {
     "title": "DemoRent — Аренда спецтехники",
@@ -74,7 +103,8 @@
     ],
     "author": "HOADF",
     "category": "Сайты",
-    "status": "Демонстрационный проект"
+    "status": "Демонстрационный проект",
+    "group": "demo"
   },
   {
     "title": "Ионные фильтры — B2B лендинг",
@@ -99,7 +129,8 @@
     ],
     "author": "HOADF",
     "category": "Сайты",
-    "status": "Демонстрационный проект"
+    "status": "Демонстрационный проект",
+    "group": "demo"
   },
   {
     "title": "Ремонт квартир",
@@ -120,7 +151,8 @@
     ],
     "author": "HOADF",
     "category": "Сайты",
-    "status": "Демонстрационный проект"
+    "status": "Демонстрационный проект",
+    "group": "demo"
   },
   {
     "title": "Интерактивный ноутбук — HOADF OS",
@@ -141,7 +173,8 @@
     ],
     "author": "HOADF",
     "category": "Интерактивные интерфейсы",
-    "status": "Демонстрационный проект"
+    "status": "Демонстрационный проект",
+    "group": "demo"
   },
   {
     "title": "FrostAir",
@@ -157,7 +190,8 @@
     "preview": "images/portfolio/frostair/frostair.png",
     "author": "HOADF",
     "category": "Сайты",
-    "status": "Демонстрационный проект"
+    "status": "Демонстрационный проект",
+    "group": "demo"
   },
   {
     "title": "DemoClean — клининговые услуги",
@@ -173,7 +207,8 @@
     "preview": "images/portfolio/get-fresh/get-fresh.png",
     "author": "HOADF",
     "category": "Сайты",
-    "status": "Демонстрационный проект"
+    "status": "Демонстрационный проект",
+    "group": "demo"
   },
   {
     "title": "Telegram Style Menu",
@@ -189,7 +224,8 @@
     "preview": "images/portfolio/telegram-menu/telegram-menu.png",
     "author": "HOADF",
     "category": "Интерактивные интерфейсы",
-    "status": "Демонстрационный проект"
+    "status": "Демонстрационный проект",
+    "group": "demo"
   },
   {
     "title": "PC Terminal Trainer",
@@ -209,29 +245,7 @@
     "preview": "images/portfolio/terminal/terminal-1440.png",
     "author": "HOADF",
     "category": "Учебные инструменты",
-    "status": "Демонстрационный проект"
-  },
-  {
-    "title": "Бот рассылки",
-    "description": "Выполненный коммерческий заказ. Подробности и исходный код не публикуются.",
-    "category": "Автоматизация",
-    "status": "Коммерческий заказ",
-    "author": "HOADF"
-  },
-  {
-    "title": "Personal AI Library",
-    "description": "Библиотека навыков, инструкций, шаблонов и вспомогательных скриптов для ИИ-агентов и Codex.",
-    "category": "Открытый код",
-    "status": "Открытый проект",
-    "author": "HOADF-Team",
-    "code": "https://github.com/HOADF-Team/Personal-AI-Library"
-  },
-  {
-    "title": "AI-Toolbox",
-    "description": "Коллекция инструментов для разработки с документацией по поиску, установке, проверке и использованию.",
-    "category": "Открытый код",
-    "status": "Открытый проект",
-    "author": "HOADF-Team",
-    "code": "https://github.com/HOADF-Team/AI-Toolbox"
+    "status": "Демонстрационный проект",
+    "group": "demo"
   }
 ]

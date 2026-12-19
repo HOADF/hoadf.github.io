@@ -34,6 +34,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   const count = document.getElementById("project-count");
   const message = document.getElementById("catalog-message");
   const items = [];
+  const groups = new Map();
+  const groupLabels = [["featured", "Основные проекты"], ["work", "Рабочие и открытые проекты"], ["demo", "Демонстрационные проекты"]];
   const clean = value => typeof value === "string" ? value.trim() : "";
   const normalize = value => value.toLocaleLowerCase("ru").replace(/ё/g,"е");
   const node = (tag, cls, value) => {
@@ -59,6 +61,9 @@ document.addEventListener("DOMContentLoaded", async () => {
       item.element.hidden = !matches;
       if (matches) visible++;
     }
+    for (const group of groups.values()) {
+      group.element.hidden = !group.grid.querySelector(".catalog-item:not([hidden])");
+    }
     count.textContent = "Показано: " + visible + " из " + items.length;
     message.hidden = visible !== 0;
     message.textContent = visible ? "" : "Проекты не найдены. Измените поиск или сбросьте фильтры.";
@@ -71,25 +76,41 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (!response.ok) throw new Error("HTTP " + response.status);
     const projects = await response.json();
     if (!Array.isArray(projects)) throw new Error("Invalid catalogue");
+    for (const [key,label] of groupLabels) {
+      const element = node("section", "portfolio-group portfolio-group-" + key);
+      element.dataset.group = key;
+      element.hidden = true;
+      const heading = node("h3", "group-heading", label);
+      heading.id = "portfolio-" + key;
+      element.setAttribute("aria-labelledby", heading.id);
+      const grid = node("div", "portfolio-grid");
+      element.append(heading, grid);
+      container.append(element);
+      groups.set(key, {element, grid});
+    }
     for (const proj of projects) {
       if (!proj || !clean(proj.title) || !clean(proj.description)) continue;
       const title = clean(proj.title);
       const projectAuthor = clean(proj.author) || "Автор не указан";
       const projectCategory = clean(proj.category) || "Другие проекты";
       const status = clean(proj.status);
+      // Explicit priority is separate from project status; new team work goes before demos.
+      const group = status === "Демонстрационный проект" ? "demo"
+        : proj.group === "featured" ? "featured" : proj.group === "demo" ? "demo" : "work";
       const images = Array.isArray(proj.images) ? proj.images
         .filter(image => image && safeImagePath(image.src))
         .map(image => ({src:image.src,label:clean(image.label) || "Изображение"})) : [];
       if (!images.length && safeImagePath(proj.preview)) images.push({src:proj.preview,label:"Компьютер"});
       const section = node("article", "catalog-item " + (images.length ? "project" : "catalog-card"));
-      if (images.length) section.append(portfolioGallery({title, images}));
+      const gallery = images.length ? portfolioGallery({title, images}) : null;
+      if (gallery && group !== "featured") section.append(gallery);
       const content = node("div", "card-content");
       const meta = node("div", "card-meta");
       meta.append(node("span", "", projectCategory));
       if (status) meta.append(node("span", "", status));
       meta.append(node("span", "card-author", "Автор: " + projectAuthor));
       const buttons = node("div", "buttons");
-      for (const [value, label] of [[proj.demo, "Посмотреть демо"], [proj.code, "Исходный код"]]) {
+      for (const [value, label] of [[proj.website, "Открыть сайт"], [proj.demo, "Посмотреть демо"], [proj.code, "Исходный код"]]) {
         const url = safeExternalURL(value);
         if (!url) continue;
         const link = node("a", "", label);
@@ -98,10 +119,16 @@ document.addEventListener("DOMContentLoaded", async () => {
         link.rel = "noopener noreferrer";
         buttons.append(link);
       }
-      content.append(meta, node("h2", "", title), node("p", "", clean(proj.description)));
+      if (proj.journal === true) {
+        const link = node("a", "", "Дневник разработки");
+        link.href = "research/";
+        buttons.prepend(link);
+      }
+      content.append(meta, node("h4", "", title), node("p", "", clean(proj.description)));
       if (buttons.childElementCount) content.append(buttons);
       section.append(content);
-      container.append(section);
+      if (gallery && group === "featured") section.append(gallery);
+      groups.get(group).grid.append(section);
       const extra = [...(Array.isArray(proj.tags) ? proj.tags : []),
         ...(Array.isArray(proj.technologies) ? proj.technologies : [])].filter(value=>typeof value==="string");
       items.push({element:section,category:projectCategory,author:projectAuthor,
