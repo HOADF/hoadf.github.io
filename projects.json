@@ -29,6 +29,10 @@
       {
         "src": "images/portfolio/legionv/legionv.png",
         "label": "Компьютер"
+      },
+      {
+        "src": "images/portfolio/legionv/legionv-360.png",
+        "label": "Смартфон"
       }
     ],
     "category": "Сайты",
@@ -77,6 +81,10 @@
       {
         "src": "images/portfolio/photographer/photographer.png",
         "label": "Компьютер"
+      },
+      {
+        "src": "images/portfolio/photographer/photographer-360.png",
+        "label": "Смартфон"
       }
     ],
     "author": "HOADF",
@@ -99,6 +107,10 @@
       {
         "src": "images/portfolio/rent/rent.png",
         "label": "Компьютер"
+      },
+      {
+        "src": "images/portfolio/rent/rent-360.png",
+        "label": "Смартфон"
       }
     ],
     "author": "HOADF",
@@ -146,7 +158,11 @@
     "images": [
       {
         "src": "images/portfolio/repair/repair.png",
-        "label": "Галерея интерьеров"
+        "label": "Компьютер"
+      },
+      {
+        "src": "images/portfolio/repair/repair-360.png",
+        "label": "Смартфон"
       }
     ],
     "author": "HOADF",
@@ -169,6 +185,10 @@
       {
         "src": "images/portfolio/laptop/laptop.png",
         "label": "Компьютер"
+      },
+      {
+        "src": "images/portfolio/laptop/laptop-360.png",
+        "label": "Смартфон"
       }
     ],
     "author": "HOADF",
@@ -185,6 +205,10 @@
       {
         "src": "images/portfolio/frostair/frostair.png",
         "label": "Компьютер"
+      },
+      {
+        "src": "images/portfolio/frostair/frostair-360.png",
+        "label": "Смартфон"
       }
     ],
     "preview": "images/portfolio/frostair/frostair.png",
@@ -202,6 +226,10 @@
       {
         "src": "images/portfolio/get-fresh/get-fresh.png",
         "label": "Компьютер"
+      },
+      {
+        "src": "images/portfolio/get-fresh/get-fresh-360.png",
+        "label": "Смартфон"
       }
     ],
     "preview": "images/portfolio/get-fresh/get-fresh.png",
@@ -218,7 +246,11 @@
     "images": [
       {
         "src": "images/portfolio/telegram-menu/telegram-menu.png",
-        "label": "Открытое меню"
+        "label": "Компьютер"
+      },
+      {
+        "src": "images/portfolio/telegram-menu/telegram-menu-360.png",
+        "label": "Смартфон"
       }
     ],
     "preview": "images/portfolio/telegram-menu/telegram-menu.png",

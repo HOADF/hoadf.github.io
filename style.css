@@ -100,5 +100,6 @@ h2{font-size:clamp(1.45rem,2.7vw,2rem);line-height:1.25;letter-spacing:-.025em;m
 .portfolio-group-featured .project-gallery{padding:0 12px 12px}
 .portfolio-group-featured .project-gallery .gallery-frame{height:auto;aspect-ratio:16/10;border-radius:6px}
 .portfolio-group-featured .project-gallery .gallery-frame img{border-radius:6px}
-.portfolio-group-featured .gallery-controls{border-bottom:0;min-height:32px;padding:4px}
+.portfolio-group-featured .gallery-controls{border-bottom:0;min-height:32px;padding:4px 0;flex-wrap:nowrap;gap:4px}
+.portfolio-group-featured .gallery-caption{min-width:0;text-align:center;overflow-wrap:anywhere}
 @media(min-width:1000px){.portfolio-group-featured .project{flex-direction:row;align-items:center}.portfolio-group-featured .project-gallery{width:35%;flex:none;padding:12px 12px 12px 0}.portfolio-group-featured .project .card-content{padding:20px}}
