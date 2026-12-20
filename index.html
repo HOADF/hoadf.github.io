@@ -27,46 +27,41 @@
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="./" aria-label="HOADF — главная"><img src="images/brand-hoadf.webp" alt="" width="44" height="44"><span>HOADF</span></a>
-      <nav aria-label="Основная навигация">
-        <a href="#projects" aria-current="page">Проекты</a>
+      <nav id="site-nav" aria-label="Основная навигация">
+        <a href="#projects">Проекты</a>
         <a href="research/">Дневник</a>
         <a href="#contacts">Контакты</a>
       </nav>
-      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Переключить цветовую тему">Тёмная тема</button>
+      <div class="header-controls">
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>Меню <span aria-hidden="true">☰</span></button>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-label="Переключить цветовую тему"><span class="theme-symbol" aria-hidden="true"></span><span class="theme-label">Тёмная тема</span></button>
+      </div>
     </div>
   </header>
 
   <main id="main" class="shell">
     <section class="hero" aria-labelledby="heading">
-      <div class="hero-copy">
-        <h1 id="heading">Разработка.<br><span>От идеи до результата.</span></h1>
-        <p>Портфолио HOADF — действующие сайты, автоматизация, исследования и открытые инструменты.</p>
-        <div class="hero-actions">
-          <a class="primary-link" href="#projects">Смотреть проекты <span aria-hidden="true">↓</span></a>
-          <a class="secondary-link" href="research/">Дневник разработки <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-      <div class="hero-art"><img src="images/brand-hoadf.webp" width="400" height="400" alt="Рисованный логотип HOADF на бумаге"></div>
+      <h1 id="heading">От идеи до результата.</h1>
+      <p>Сайты, автоматизация, исследования и открытые инструменты.</p>
     </section>
 
     <section id="projects" class="projects-section" aria-labelledby="projects-title">
       <div class="section-heading">
-        <div><h2 id="projects-title">Проекты</h2><p>Основные работы HOADF, проекты команды и демонстрации интерфейсов.</p></div>
+        <h2 id="projects-title">Проекты</h2>
         <p id="project-count" class="project-count" role="status">Загрузка проектов…</p>
       </div>
+      <details class="catalog-filters" id="catalog-filters">
+        <summary>Поиск и фильтры <span id="filter-state" hidden></span></summary>
       <div class="filters" aria-label="Фильтры каталога">
         <label class="search-label">Поиск<input id="project-search" type="search" placeholder="Название или технология" autocomplete="off"></label>
         <label>Категория<select id="category-filter"><option value="">Все категории</option></select></label>
         <label>Автор / команда<select id="author-filter"><option value="">Все авторы</option></select></label>
         <button id="clear-filters" type="button" class="clear-filters">Сбросить</button>
       </div>
+      </details>
       <div id="portfolio"></div>
       <p id="catalog-message" class="catalog-message" hidden></p>
       <noscript>Для просмотра каталога включите JavaScript. <a href="https://github.com/HOADF">Профиль на GitHub</a>.</noscript>
-    </section>
-    <section class="journal-callout" aria-labelledby="journal-title">
-      <div><h2 id="journal-title">Дневник разработки</h2><p>Исследования, технические эксперименты и результаты виртуальной торговли.</p></div>
-      <a class="secondary-link" href="research/">Читать дневник <span aria-hidden="true">↗</span></a>
     </section>
   </main>
   <footer id="contacts" class="site-footer">

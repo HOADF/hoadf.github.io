@@ -16,7 +16,8 @@ document.addEventListener("DOMContentLoaded", async () => {
   function applyTheme() {
     document.body.classList.remove(...themes);
     document.body.classList.add(current);
-    toggle.textContent = themeLabels[current];
+    (toggle.querySelector(".theme-label") || toggle).textContent = themeLabels[current];
+    toggle.title = themeLabels[current] + ". Переключить цветовую тему";
     toggle.setAttribute("aria-label", themeLabels[current] + ". Переключить цветовую тему");
   }
   applyTheme();
@@ -27,6 +28,43 @@ document.addEventListener("DOMContentLoaded", async () => {
   });
 
   if (!container) return; // The journal uses only the shared theme control.
+  const navigation = document.getElementById("site-nav");
+  const navToggle = document.getElementById("nav-toggle");
+  if (navigation && navToggle) {
+    const mobile = matchMedia("(max-width:600px)");
+    const setNavigation = open => {
+      navToggle.hidden = !mobile.matches;
+      navigation.hidden = mobile.matches && !open;
+      navToggle.setAttribute("aria-expanded", String(!navigation.hidden));
+    };
+    setNavigation(false);
+    mobile.addEventListener("change", () => setNavigation(false));
+    navToggle.addEventListener("click", () => {
+      const open = navigation.hidden;
+      setNavigation(open);
+      if (open) navigation.querySelector("a")?.focus({preventScroll:true});
+    });
+    navigation.addEventListener("click", e => {
+      if (mobile.matches && e.target.closest("a")) setNavigation(false);
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && mobile.matches && !navigation.hidden && (navigation.contains(document.activeElement) || document.activeElement === navToggle)) {
+        setNavigation(false);
+        navToggle.focus();
+      }
+    });
+  }
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const arrivals = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      arrivals.unobserve(entry.target);
+      if (!motion.matches && entry.target.animate) {
+        entry.target.animate([{opacity:.78},{opacity:1}], {duration:240,easing:"ease-out"});
+      }
+    }
+  }, {threshold:.10}) : null;
+  const filterState = document.getElementById("filter-state");
   const search = document.getElementById("project-search");
   const category = document.getElementById("category-filter");
   const author = document.getElementById("author-filter");
@@ -68,6 +106,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     message.hidden = visible !== 0;
     message.textContent = visible ? "" : "Проекты не найдены. Измените поиск или сбросьте фильтры.";
     clear.disabled = !query && !category.value && !author.value;
+    if (filterState) {
+      const active = Number(Boolean(query)) + Number(Boolean(category.value)) + Number(Boolean(author.value));
+      filterState.hidden = active === 0;
+      filterState.textContent = active ? "(" + active + ")" : "";
+    }
   }
   for (const el of [search, category, author, clear]) el.disabled = true;
 
@@ -129,6 +172,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       section.append(content);
       if (gallery && group === "featured") section.append(gallery);
       groups.get(group).grid.append(section);
+      if (arrivals && !motion.matches) arrivals.observe(section);
       const extra = [...(Array.isArray(proj.tags) ? proj.tags : []),
         ...(Array.isArray(proj.technologies) ? proj.technologies : [])].filter(value=>typeof value==="string");
       items.push({element:section,category:projectCategory,author:projectAuthor,
@@ -166,6 +210,10 @@ function portfolioGallery(project) {
   const button=(label,fn)=>{const b=el("button","gallery-button",label);b.type="button";b.addEventListener("click",fn);return b;};
   const root=el("div","project-gallery"), frame=el("button","gallery-frame"), img=el("img");
   frame.type="button";frame.setAttribute("aria-label","Увеличить изображение");img.loading="lazy";frame.append(img);
+  img.addEventListener("load",()=>{
+    if(!matchMedia("(prefers-reduced-motion: reduce)").matches && img.animate)
+      img.animate([{opacity:.72},{opacity:1}],{duration:180,easing:"ease-out"});
+  });
   const controls=el("div","gallery-controls"), caption=el("span","gallery-caption");
   caption.setAttribute("aria-live","polite");
   const dialog=el("dialog","portfolio-lightbox");dialog.setAttribute("aria-label",project.title+" — просмотр изображений");
